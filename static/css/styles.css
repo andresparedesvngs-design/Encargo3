@@ -1,0 +1,265 @@
+/* RESET GENERAL */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Inter", "Segoe UI", Tahoma, sans-serif;
+    background: #f7f7f8;
+    color: #333;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+/* Contenedor principal */
+.container {
+    max-width: 900px;
+    margin: 0 auto;
+    background: #ffffff;
+    border-radius: 14px;
+    padding: 30px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+}
+
+/* Header */
+header {
+    background: #ffffff;
+    border-bottom: 1px solid #e5e7eb;
+    text-align: center;
+    padding: 35px 20px;
+    margin-bottom: 30px;
+}
+
+header h1 {
+    font-size: 2rem;
+    font-weight: 600;
+    color: #111;
+}
+
+header p {
+    margin-top: 6px;
+    color: #555;
+    font-size: 1rem;
+}
+
+/* Menú de botones */
+.menu-botones {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    padding: 20px 0;
+}
+
+.boton-ejercicio {
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    padding: 22px 20px;
+    border-radius: 12px;
+    text-decoration: none;
+    color: #111;
+    display: block;
+    transition: all 0.25s ease;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+}
+
+.boton-ejercicio:hover {
+    background: #f3f4f6;
+    border-color: #d1d5db;
+    transform: translateY(-3px);
+}
+
+.boton-ejercicio span {
+    font-size: 1.3rem;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+.boton-ejercicio small {
+    color: #666;
+    font-size: .9rem;
+}
+
+/* Formularios */
+.formulario {
+    padding: 25px 0;
+}
+
+.form-group {
+    margin-bottom: 22px;
+}
+
+.form-group label {
+    display: block;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 6px;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 13px 14px;
+    border: 1px solid #d1d5db;
+    border-radius: 10px;
+    font-size: 1rem;
+    background: white;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: #007aff;
+    box-shadow: 0 0 0 2px rgba(0,122,255,0.15);
+}
+
+/* Botones */
+.form-buttons,
+.botones-navegacion {
+    display: flex;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.boton-enviar,
+.boton-menu,
+.boton-volver {
+    flex: 1;
+    padding: 13px 20px;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-weight: 600;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    border: 1px solid transparent;
+}
+
+/* Botón enviar (verde suave tipo OpenAI) */
+.boton-enviar {
+    background: #10a37f;
+    color: white;
+}
+
+.boton-enviar:hover {
+    background: #0e8b6d;
+}
+
+/* Botón volver (rojo suave) */
+.boton-volver {
+    background: #ef4444;
+    color: white;
+}
+
+.boton-volver:hover {
+    background: #dc2626;
+}
+
+/* Botón general tipo OpenAI */
+.boton-menu {
+    background: #ffffff;
+    color: #111;
+    border: 1px solid #e5e7eb;
+}
+
+.boton-menu:hover {
+    background: #f3f4f6;
+}
+
+/* Condiciones */
+.condiciones {
+    background: #fafafa;
+    padding: 20px;
+    border-left: 4px solid #007aff;
+    border-radius: 10px;
+    margin-bottom: 25px;
+}
+
+.condiciones h3 {
+    margin-bottom: 10px;
+    color: #111;
+}
+
+.condiciones li {
+    list-style: none;
+    color: #555;
+    padding: 4px 0;
+}
+
+/* Mensaje de error */
+.error-message {
+    background: #fee2e2;
+    color: #b91c1c;
+    padding: 14px;
+    border-radius: 10px;
+    margin: 20px 0;
+    border: 1px solid #fecaca;
+}
+
+/* Resultados */
+.resultado-container {
+    margin-top: 20px;
+}
+
+.resultado-item {
+    background: #ffffff;
+    padding: 18px;
+    border-radius: 10px;
+    border: 1px solid #e5e7eb;
+    margin-bottom: 12px;
+    display: flex;
+    justify-content: space-between;
+}
+
+.resultado-item .label {
+    font-weight: 600;
+}
+
+.resultado-item .valor {
+    font-weight: 600;
+    color: #111;
+}
+
+.resultado-item.aprobado {
+    background: #e8f7f0;
+    border-color: #10a37f;
+    color: #0d8b6d;
+}
+
+.resultado-item.reprobado {
+    background: #fde8e8;
+    border-color: #ef4444;
+    color: #dc2626;
+}
+
+.resultado-item.destacado {
+    background: #edf2ff;
+    border-color: #3b82f6;
+}
+
+/* Footer */
+footer {
+    margin-top: 40px;
+    text-align: center;
+    padding: 20px 0;
+    color: #666;
+    font-size: 0.9rem;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .menu-botones {
+        grid-template-columns: 1fr;
+    }
+
+    .form-buttons,
+    .botones-navegacion {
+        flex-direction: column;
+    }
+
+    .resultado-item {
+        flex-direction: column;
+        text-align: center;
+        gap: 5px;
+    }
+}

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resultados</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+    <div class="container">
+        {% if ejercicio == 1 %}
+        <header>
+            <h1>Resultado - Ejercicio 1</h1>
+        </header>
+
+        <div class="resultado-container">
+            <div class="resultado-item">
+                <span class="label">Promedio:</span>
+                <span class="valor">{{ promedio }}</span>
+            </div>
+
+            <div class="resultado-item">
+                <span class="label">Asistencia:</span>
+                <span class="valor">{{ asistencia }}%</span>
+            </div>
+
+            <div class="resultado-item estado {{ clase_estado }}">
+                <span class="label">Estado:</span>
+                <span class="valor">{{ estado }}</span>
+            </div>
+        </div>
+
+        {% elif ejercicio == 2 %}
+        <header>
+            <h1>Resultado - Ejercicio 2</h1>
+        </header>
+
+        <div class="resultado-container">
+            <div class="resultado-item">
+                <span class="label">Nombres ingresados:</span>
+                <span class="valor">{{ todos_nombres|join(', ') }}</span>
+            </div>
+
+            <div class="resultado-item destacado">
+                <span class="label">Nombre con más caracteres:</span>
+                <span class="valor">{{ nombre_mas_largo }}</span>
+            </div>
+
+            <div class="resultado-item">
+                <span class="label">Cantidad de caracteres:</span>
+                <span class="valor">{{ cantidad_caracteres }}</span>
+            </div>
+        </div>
+        {% endif %}
+
+        <div class="botones-navegacion">
+            {% if ejercicio == 1 %}
+            <a href="/ejercicio1" class="boton-volver">Volver al Ejercicio 1</a>
+            {% else %}
+            <a href="/ejercicio2" class="boton-volver">Volver al Ejercicio 2</a>
+            {% endif %}
+            <a href="/" class="boton-menu">Volver al Menú Principal</a>
+        </div>
+    </div>
+</body>
+</html>
